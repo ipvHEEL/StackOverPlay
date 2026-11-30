@@ -13,7 +13,7 @@ public class Manipualtor : Building
     float progress; // 0 = задний край, 1 = передний край
     SpriteRenderer itemRenderer;
     ManipulatorView view;
-    readonly Inventory storage = new Inventory();
+    Inventory storage = new Inventory();
 
     protected override void OnBuilt()
     {
@@ -33,6 +33,7 @@ public class Manipualtor : Building
         item = newItem;
         progress = 0f;
         RefreshVisual();
+        storage.Add(newItem);
         return true;
     }
 
@@ -76,6 +77,11 @@ public class Manipualtor : Building
     {
         Building target = World.GetBuilding(OutputCell);
         if (target == null) { return false; }
+        if (target.Def.Type == BuildingType.Furnace || item == ItemType.Coal) 
+        { 
+            TryInsert(item); 
+            return false; 
+        }
         return target != null && target.TryInsert(item);
     }
 
@@ -98,6 +104,7 @@ public class Manipualtor : Building
 
     public override string GetInfo()
     {
-        return Def.Name + "\nВезёт: " + ItemDatabase.GetName(item);
+        return Def.Name + "\nВезёт: " + ItemDatabase.GetName(item) + storage.Count(ItemType.Coal);
+
     }
 }

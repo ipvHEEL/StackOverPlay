@@ -68,14 +68,14 @@ public class BuildController : MonoBehaviour
                 player.Inventory.Remove(ItemType.Stone);
             }
         }
-        if (Input.GetKeyDown(KeyCode.X) &&
-    hovered is Workbench &&
-    player.InReach(HoverCell) &&
-    workbenchPanel != null)
+        if (Input.GetKeyDown(KeyCode.X) && hovered is Workbench && player.InReach(HoverCell) && workbenchPanel != null)
         {
             workbenchPanel.SetActive(true);
         }
-
+        if (Input.GetKeyUp(KeyCode.X))
+        {
+            workbenchPanel.SetActive(false);
+        }
 
 
     }
