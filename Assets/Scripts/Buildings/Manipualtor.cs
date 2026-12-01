@@ -13,7 +13,7 @@ public class Manipualtor : Building
     float progress; // 0 = задний край, 1 = передний край
     SpriteRenderer itemRenderer;
     ManipulatorView view;
-    Inventory storage = new Inventory();
+    readonly Inventory storage = new Inventory();
 
     protected override void OnBuilt()
     {
@@ -33,21 +33,22 @@ public class Manipualtor : Building
         item = newItem;
         progress = 0f;
         RefreshVisual();
-        storage.Add(newItem);
         return true;
     }
 
     public void ReturnToStart()
     {
         if (returning)
-        { 
+        {
             progress = Mathf.MoveTowards(progress, 0f, Speed * Time.deltaTime);
         }
 
-        if (view != null) {
+        if (view != null)
+        {
             view.SetProgress(progress);
         }
-        if (progress == 0f) {
+        if (progress == 0f)
+        {
             returning = false;
         }
         return;
@@ -65,11 +66,18 @@ public class Manipualtor : Building
         if (item == ItemType.None) return;
 
         progress = Mathf.Min(1f, progress + Speed * Time.deltaTime);
+        if (progress >= 0.5f && item == ItemType.Coal)
+        {
+            storage.Add(item);
+            item = ItemType.None;
+            returning = true;
+        }
         if (progress >= 1f && PushForward(item))
         {
             item = ItemType.None;
             returning = true;
         }
+        
         RefreshVisual();
     }
 
@@ -77,11 +85,12 @@ public class Manipualtor : Building
     {
         Building target = World.GetBuilding(OutputCell);
         if (target == null) { return false; }
-        if (target.Def.Type == BuildingType.Furnace || item == ItemType.Coal) 
-        { 
-            TryInsert(item); 
-            return false; 
-        }
+        //if (ItemDatabase.GetSmeltResult(item) == ItemType.None) 
+        //{
+        //    TryInsert(item);    
+        //    item = ItemType.None;
+        //}
+
         return target != null && target.TryInsert(item);
     }
 
@@ -104,7 +113,6 @@ public class Manipualtor : Building
 
     public override string GetInfo()
     {
-        return Def.Name + "\nВезёт: " + ItemDatabase.GetName(item) + storage.Count(ItemType.Coal);
-
+        return Def.Name + "\nВезёт: " + ItemDatabase.GetName(item) + " | " + storage.Count(ItemType.Coal);
     }
 }
