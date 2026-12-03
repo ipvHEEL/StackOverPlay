@@ -64,7 +64,7 @@ public class WorldGrid : MonoBehaviour
 
     public int Width = 128;
     public int Height = 128;
-    public int Seed = 0; // 0 = случайный мир
+    public int Seed = 100000; // 0 = случайный мир
 
     TileType[,] tiles;
     int[,] oreAmount;
