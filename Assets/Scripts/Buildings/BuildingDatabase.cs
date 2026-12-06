@@ -103,7 +103,8 @@ public static class BuildingDatabase
         reason = null;
         if (!world.InBounds(cell)) { reason = "За краем карты"; return false; }
         if (world.GetBuilding(cell) != null) { reason = "Занято"; return false; }
-        if (!TileInfo.IsBuildable(world.GetTile(cell))) { reason = "Нельзя строить здесь"; return false; }
+        if (!TileInfo.IsBuildable(world.GetTile(cell))) {
+            reason = "Нельзя строить здесь"; return false; }
         if (def.ExtraPlacementRule != null && !def.ExtraPlacementRule(world, cell))
         {
             reason = def.PlacementHint;
