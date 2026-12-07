@@ -233,7 +233,24 @@ public class WorldGrid : MonoBehaviour
     }
 
     public bool IsWalkable(Vector2Int p)
-    {
+    { 
+        Vector2Int[] shuttlePositions =
+        {
+        new Vector2Int(66, 65),
+        new Vector2Int(68, 66),
+        new Vector2Int(67, 66),
+        new Vector2Int(67, 67),
+        new Vector2Int(66, 67),
+        new Vector2Int(68, 67),
+        new Vector2Int(66, 68),
+        new Vector2Int(66, 69),
+        new Vector2Int(68, 69),
+         new Vector2Int(67, 70)
+         };
+        foreach (var pos in shuttlePositions)
+        {
+            if (p == pos) { return false; }
+        }
         return InBounds(p) && TileInfo.IsWalkable(tiles[p.x, p.y]);
     }
 
