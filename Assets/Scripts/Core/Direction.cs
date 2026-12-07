@@ -15,7 +15,7 @@ public static class DirectionExtensions
         }
     }
 
-    public static Direction RotateCW(this Direction d)
+    public static Direction RotateCW(this Direction d) // To Do: cancel move to ship
     {
         return (Direction)(((int)d + 1) % 4);
     }
