@@ -66,7 +66,7 @@ public class Manipualtor : Building
         if (item == ItemType.None) return;
 
         progress = Mathf.Min(1f, progress + Speed * Time.deltaTime);
-        if (progress >= 0.5f && item == ItemType.Coal)
+        if (progress >= 0.5f && item == ItemType.Coal && storage.Count(ItemType.Coal) == 0)
         {
             storage.Add(item);
             item = ItemType.None;
@@ -85,11 +85,6 @@ public class Manipualtor : Building
     {
         Building target = World.GetBuilding(OutputCell);
         if (target == null) { return false; }
-        //if (ItemDatabase.GetSmeltResult(item) == ItemType.None) 
-        //{
-        //    TryInsert(item);    
-        //    item = ItemType.None;
-        //}
 
         return target != null && target.TryInsert(item);
     }

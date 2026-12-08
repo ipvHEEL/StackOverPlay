@@ -8,7 +8,8 @@ public class Furnace : Building
     public float SmeltTime = 2f;
     public int MaxStack = 20;
     public Inventory Fuel = new Inventory();
-    public int MaxFuel = 1;
+    public int MaxFuel = 10;
+    public int fuelCounter;
 
     ItemType inputType = ItemType.None;
     int inputCount;
@@ -18,7 +19,12 @@ public class Furnace : Building
 
     public override bool TryInsert(ItemType item)
     {
-        if (ItemDatabase.GetSmeltResult(item) == ItemType.None) return false;
+        if (ItemDatabase.GetSmeltResult(item) == ItemType.None) {
+            if (item == ItemType.Coal) {
+                return TryInsertFuel(item);
+            }
+                return false;
+        }
         if (inputCount > 0 && inputType != item) return false;
      if (inputCount >= MaxStack) return false;
         inputType = item;
@@ -42,8 +48,17 @@ public class Furnace : Building
             if (hasRoom)
             {
                 progress += Time.deltaTime / SmeltTime;
+
                 if (progress >= 1f)
                 {
+                    fuelCounter++;
+
+                    if (fuelCounter % 2 == 0)
+                    {
+                        Fuel.Remove(ItemType.Coal);
+                    }
+
+
                     progress = 0f;
                     inputCount--;
                     outputType = result;

@@ -233,20 +233,17 @@ public class WorldGrid : MonoBehaviour
     }
 
     public bool IsWalkable(Vector2Int p)
-    { 
+    {
         Vector2Int[] shuttlePositions =
         {
-        new Vector2Int(66, 65),
-        new Vector2Int(68, 66),
-        new Vector2Int(67, 66),
         new Vector2Int(67, 67),
         new Vector2Int(66, 67),
-        new Vector2Int(68, 67),
+        new Vector2Int(67, 68),
         new Vector2Int(66, 68),
-        new Vector2Int(66, 69),
-        new Vector2Int(68, 69),
-         new Vector2Int(67, 70)
-         };
+        new Vector2Int(67, 69),
+        new Vector2Int(67, 70),
+        new Vector2Int(68, 68)
+         }; // Позиция шатла upd: хардкод обязательно переделать в будующем
         foreach (var pos in shuttlePositions)
         {
             if (p == pos) { return false; }
@@ -269,7 +266,7 @@ public class WorldGrid : MonoBehaviour
     public static Vector2Int WorldToCell(Vector3 world)
     {
         return new Vector2Int(Mathf.FloorToInt(world.x), Mathf.FloorToInt(world.y));
-    }
+   }
 
     public static Vector3 CellCenter(Vector2Int cell)
     {
