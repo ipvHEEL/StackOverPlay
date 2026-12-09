@@ -75,6 +75,77 @@ public static class BuildingVisuals
     {
         var list = new List<SpriteRenderer>();
 
+        
+            if (def.Type == BuildingType.WaterTank)
+        {
+            var WaterTankPrefab =
+                Resources.Load<GameObject>("Prefabs/WaterTank");
+
+            if (WaterTankPrefab != null)
+            {
+                var WaterTankVisual =
+                    UnityEngine.Object.Instantiate(WaterTankPrefab, parent, false);
+
+                WaterTankVisual.transform.localPosition = Vector3.zero;
+                WaterTankVisual.transform.localPosition = new Vector3(0.5f, 0.5f, 0f);
+
+                foreach (var renderer in
+                         WaterTankVisual.GetComponentsInChildren<SpriteRenderer>(true))
+                {
+                    renderer.sortingOrder = order;
+                    list.Add(renderer);
+                }
+
+                return list;
+            }
+        }
+        if (def.Type == BuildingType.waterPurifier)
+        {
+            var waterPurifierPrefab =
+                Resources.Load<GameObject>("Prefabs/waterPurifier");
+
+            if (waterPurifierPrefab != null)
+            {
+                var waterPurifierVisual =
+                    UnityEngine.Object.Instantiate(waterPurifierPrefab, parent, false);
+
+                waterPurifierVisual.transform.localPosition = Vector3.zero;
+                waterPurifierVisual.transform.localPosition =
+    new Vector3(0.5f, 0f, 0f);
+
+                foreach (var renderer in
+                         waterPurifierVisual.GetComponentsInChildren<SpriteRenderer>(true))
+                {
+                    renderer.sortingOrder = order;
+                    list.Add(renderer);
+                }
+
+                return list;
+            }
+        }
+        if (def.Type == BuildingType.WaterPump)
+        {
+            var pumpPrefab =
+                Resources.Load<GameObject>("Prefabs/WaterPumpVisual");
+
+            if (pumpPrefab != null)
+            {
+                var pumpVisual =
+                    UnityEngine.Object.Instantiate(pumpPrefab, parent, false);
+
+                pumpVisual.transform.localPosition = Vector3.zero;
+                pumpVisual.transform.localPosition = Vector3.zero;
+
+                foreach (var renderer in
+                         pumpVisual.GetComponentsInChildren<SpriteRenderer>(true))
+                {
+                    renderer.sortingOrder = order;
+                    list.Add(renderer);
+                }
+
+                return list;
+            }
+        }
         var prefab = Resources.Load<GameObject>("Prefabs/Manipulator"); //
         if (def.Type == BuildingType.Manipulator)
         { 

@@ -33,6 +33,12 @@ public static class GameBootstrap
         var panel = canvas != null ? canvas.transform.Find("WorkbenchPanel") : null;
 
         var shuttle = Resources.Load<GameObject>("Prefabs/Shuttle");
+        //var WaterPump = Resources.Load<GameObject>("Prefabs")
+        //if (WaterPump != null)
+        //{
+        //    var position = world.SpawnPoint + new Vector3(3f, 4f, 0f);
+        //    Object.Instantiate(shuttle, position, Quaternion.identity);
+        //}
         if (shuttle != null)
         {
             var position = world.SpawnPoint + new Vector3(3f, 4f, 0f);

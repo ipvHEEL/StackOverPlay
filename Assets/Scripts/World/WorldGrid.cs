@@ -242,6 +242,7 @@ public class WorldGrid : MonoBehaviour
         new Vector2Int(66, 68),
         new Vector2Int(67, 69),
         new Vector2Int(67, 70),
+        new Vector2Int(67, 66),
         new Vector2Int(68, 68)
          }; // Позиция шатла upd: хардкод обязательно переделать в будующем
         foreach (var pos in shuttlePositions)

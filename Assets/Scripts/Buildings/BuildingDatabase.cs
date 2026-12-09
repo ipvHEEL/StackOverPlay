@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 
 
-public enum BuildingType { Belt, Drill, Furnace, Chest, Manipulator,  Workbench}
+public enum BuildingType { Belt, Drill, Furnace, Chest, Manipulator,  Workbench, WaterPump, waterPurifier, WaterTank }
 
 // Описание типа здания: имя, цвет, стоимость, какой скрипт вешать.
 public class BuildingDef
@@ -78,7 +78,7 @@ public static class BuildingDatabase
             Component = typeof(Manipualtor), // change to manipulator
         },
         new BuildingDef
-        { 
+        {
             Type = BuildingType.Workbench,
             Name = "Верстак",
             Color = new Color(0.55f, 0.55f, 0.55f),
@@ -88,6 +88,39 @@ public static class BuildingDatabase
             Cost = new[] { new ItemStack(ItemType.CopperPlate, 1)},
             Component = typeof(Workbench),
         },
+        new BuildingDef
+        {
+            Type = BuildingType.WaterPump,
+            Name = "Насос",
+            Color = new Color(0.55f, 0.55f, 0.55f),
+            VisualScale = 2.0f,
+            Rotatable = false,
+            Hotkey = KeyCode.Alpha7,
+            Cost = new[] { new ItemStack(ItemType.CopperPlate, 1)},
+            Component = typeof(WaterPump),
+        },
+        new BuildingDef
+        {
+            Type = BuildingType.waterPurifier,
+            Name = "Опреснитель",
+            Color = new Color(0.55f, 0.55f, 0.55f),
+            VisualScale = 2.0f,
+            Rotatable = false,
+            Hotkey = KeyCode.Alpha8,
+            Cost = new[] { new ItemStack(ItemType.CopperPlate, 1)},
+            Component = typeof(waterPurifier),
+        },
+        new BuildingDef
+        {
+            Type = BuildingType.WaterTank,
+            Name = "Опреснитель",
+            Color = new Color(0.55f, 0.55f, 0.55f),
+            VisualScale = 2.0f,
+            Rotatable = false,
+            Hotkey = KeyCode.Alpha9,
+            Cost = new[] { new ItemStack(ItemType.CopperPlate, 1)},
+            Component = typeof(WaterTank),
+        }
     };
 
     public static BuildingDef Get(BuildingType type)
@@ -103,7 +136,7 @@ public static class BuildingDatabase
         reason = null;
         if (!world.InBounds(cell)) { reason = "За краем карты"; return false; }
         if (world.GetBuilding(cell) != null) { reason = "Занято"; return false; }
-        if (!TileInfo.IsBuildable(world.GetTile(cell))) {
+        if (!TileInfo.IsBuildable(world.GetTile(cell)) && def.Type != BuildingType.WaterPump) {
             reason = "Нельзя строить здесь"; return false; }
         if (def.ExtraPlacementRule != null && !def.ExtraPlacementRule(world, cell))
         {
