@@ -54,7 +54,7 @@ public static class GameBootstrap
         // Стартовые ресурсы, чтобы сразу можно было что-то построить.
         player.Inventory.Add(ItemType.IronPlate, 50);
         player.Inventory.Add(ItemType.Stone, 30);
-        player.Inventory.Add(ItemType.CopperPlate, 1);
+        player.Inventory.Add(ItemType.CopperPlate, 10);
         // Камера
         Camera cam = Camera.main;
         if (cam == null)

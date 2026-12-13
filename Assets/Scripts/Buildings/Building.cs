@@ -12,11 +12,12 @@ public abstract class Building : MonoBehaviour
 
     protected WorldGrid World { get { return WorldGrid.Instance; } }
 
-    public void Init(BuildingDef def, Vector2Int cell, Direction facing)
+    public virtual void Init(BuildingDef def, Vector2Int cell, Direction facing)
     {
         Def = def;
         Cell = cell;
         transform.position = WorldGrid.CellCenter(cell);
+        
         BuildingVisuals.Create(transform, def, SortingOrders.Building);
         SetFacing(facing);
         OnBuilt();

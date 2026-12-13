@@ -9,6 +9,11 @@ public class waterPurifier : Building
     readonly Inventory stotage = new Inventory();
 
     public int MaxSlots = 9;
+    public BuildingDef Def { get; private set; }
+    public Vector2Int Cell { get; private set; }
+    public Direction Facing { get; private set; }
+
+    public const int Oreder = 15;
 
     public override bool TryInsert(ItemType item)
     {
@@ -19,7 +24,16 @@ public class waterPurifier : Building
         stotage.Add(item);
         return true;
     }
+    public override void Init(BuildingDef def, Vector2Int cell, Direction facing)
+    {
+        Def = def;
+        Cell = cell;
+        transform.position = WorldGrid.CellCenter(cell);
 
+        BuildingVisuals.Create(transform, def, Oreder);
+        SetFacing(facing);
+        OnBuilt();
+    }
 
     public static ItemType GetItemCraft(ItemType t) // 
     {

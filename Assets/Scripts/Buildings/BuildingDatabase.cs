@@ -116,7 +116,7 @@ public static class BuildingDatabase
             Name = "Опреснитель",
             Color = new Color(0.55f, 0.55f, 0.55f),
             VisualScale = 2.0f,
-            Rotatable = false,
+            Rotatable = true,
             Hotkey = KeyCode.Alpha9,
             Cost = new[] { new ItemStack(ItemType.CopperPlate, 1)},
             Component = typeof(WaterTank),

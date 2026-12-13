@@ -58,4 +58,5 @@ public static class SortingOrders
     public const int Item = 20;
     public const int Player = 30;
     public const int Ghost = 40;
+    public const int waterPurifier = 15;
 }
