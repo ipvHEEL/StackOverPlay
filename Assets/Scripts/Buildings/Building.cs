@@ -12,13 +12,20 @@ public abstract class Building : MonoBehaviour
 
     protected WorldGrid World { get { return WorldGrid.Instance; } }
 
-    public virtual void Init(BuildingDef def, Vector2Int cell, Direction facing)
+    public void Init(BuildingDef def, Vector2Int cell, Direction facing)
     {
         Def = def;
         Cell = cell;
         transform.position = WorldGrid.CellCenter(cell);
-        
-        BuildingVisuals.Create(transform, def, SortingOrders.Building);
+
+        if (def.Type == BuildingType.waterPurifier)
+        {
+            BuildingVisuals.Create(transform, def, SortingOrders.waterPurifier);
+        }
+        else
+        {
+            BuildingVisuals.Create(transform, def, SortingOrders.Building);
+        }
         SetFacing(facing);
         OnBuilt();
     }

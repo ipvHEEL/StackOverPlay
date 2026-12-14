@@ -113,7 +113,7 @@ public static class BuildingDatabase
         new BuildingDef
         {
             Type = BuildingType.WaterTank,
-            Name = "Опреснитель",
+            Name = "Танкер для воды",
             Color = new Color(0.55f, 0.55f, 0.55f),
             VisualScale = 2.0f,
             Rotatable = true,
