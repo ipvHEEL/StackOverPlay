@@ -14,7 +14,8 @@ public class waterPurifier : Building
     public const int Oreder = 15;
 
 
-    public Building WaterPumpConnectionTaget;
+    
+
     public bool IsConnected = false;
 
     public override bool TryInsert(ItemType item)
@@ -29,17 +30,20 @@ public class waterPurifier : Building
 
     public bool GetConnection()
     {
-        Building target = World.GetBuilding(OutputCell);
-
-        WaterPumpConnectionTaget = World.GetBuilding(new Vector2Int(OutputCell.x - 1, OutputCell.y - 1));
-        var test = this;
-        return target != null;
+        Building WaterPumpConnectionTaget = World.GetBuilding(new Vector2Int(OutputCell.x - 1, OutputCell.y - 1));
+        Building TankerConnectiontarget = World.GetBuilding(new Vector2Int(OutputCell.x + 1, OutputCell.y - 1));
+        if (WaterPumpConnectionTaget.Def.Type == BuildingType.WaterPump && TankerConnectiontarget.Def.Type == BuildingType.WaterTank)
+        {
+            IsConnected = true;
+        }
+        else { IsConnected = false; }
+        return IsConnected;
     }
 
 
     public void Update()
     {
-        GetConnection();////
+        GetConnection();
     }
 
     public static ItemType GetItemCraft(ItemType t) // 
