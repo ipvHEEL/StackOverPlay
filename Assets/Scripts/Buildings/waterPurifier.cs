@@ -29,10 +29,13 @@ public class waterPurifier : Building
     }
 
     public bool GetConnection()
-    {
+    { // ToDo Хардкод менять както)
         Building WaterPumpConnectionTaget = World.GetBuilding(new Vector2Int(OutputCell.x - 1, OutputCell.y - 1));
         Building TankerConnectiontarget = World.GetBuilding(new Vector2Int(OutputCell.x + 1, OutputCell.y - 1));
-        if (WaterPumpConnectionTaget.Def.Type == BuildingType.WaterPump && TankerConnectiontarget.Def.Type == BuildingType.WaterTank)
+        if ((WaterPumpConnectionTaget != null &&
+            TankerConnectiontarget != null) &&
+            WaterPumpConnectionTaget.Def.Type == BuildingType.WaterPump &&
+            TankerConnectiontarget.Def.Type == BuildingType.WaterTank)
         {
             IsConnected = true;
         }
@@ -55,5 +58,10 @@ public class waterPurifier : Building
             case ItemType.Stone: return ItemType.StoneBrick;
             default: return ItemType.None;
         }
+    }
+
+    public override string GetInfo()
+    {
+        return "Подключение:" + IsConnected;
     }
 }
